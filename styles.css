@@ -390,7 +390,7 @@ nav a:focus {
   color: #333;
 }
 
-.header-financing-link {
+.service-wide-card a { color: #005243; font-weight: 600; text-decoration: underline; } .header-financing-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
