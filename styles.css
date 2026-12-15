@@ -2454,3 +2454,23 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Main menu fits 8 items on mid-size screens (added with BLOG link, 15.12.2026) */
+.nav-links > a,
+.nav-links > .dropdown > .dropbtn {
+  white-space: nowrap;
+}
+@media (min-width: 769px) and (max-width: 1280px) {
+  .nav-links > a,
+  .nav-links > .dropdown > .dropbtn {
+    margin: 0 10px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 769px) and (max-width: 960px) {
+  .nav-links > a,
+  .nav-links > .dropdown > .dropbtn {
+    margin: 0 6px;
+    font-size: 14px;
+  }
+}
