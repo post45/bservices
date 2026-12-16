@@ -1,0 +1,31 @@
+/* Blog styles (16.12.2026) */
+.bl-list { max-width: 1140px; margin: 30px auto 50px; padding: 0 20px; color: #333; text-align: left; }
+.bl-list h1 { color: #005243; margin: 0 0 10px; }
+.bl-lead { font-size: 17px; line-height: 1.6; color: #444; margin: 0 0 26px; max-width: 760px; }
+.bl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.bl-card { background: #fff; border: 1px solid #e9ecef; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+.bl-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+.bl-card-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #f2f2f2; }
+.bl-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bl-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.bl-card h2 { font-size: 19px; line-height: 1.35; margin: 8px 0 8px; }
+.bl-card h2 a { color: #005243; text-decoration: none; }
+.bl-card h2 a:hover { text-decoration: underline; }
+.bl-card p { font-size: 15px; line-height: 1.55; color: #444; margin: 0 0 14px; flex: 1; }
+.bl-card-meta { font-size: 13px; color: #777; }
+.bl-cat { display: inline-block; align-self: flex-start; background: #fff4cc; color: #7a5b00; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.bl-crumbs { font-size: 14px; color: #777; margin: 24px 0 14px; }
+.bl-crumbs a { color: #005243; text-decoration: none; }
+.bl-crumbs a:hover { text-decoration: underline; }
+.bl-crumbs span { margin: 0 6px; color: #aaa; }
+.bl-title { color: #005243; font-size: 36px; line-height: 1.2; margin: 12px 0 16px; }
+.bl-meta { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #666; line-height: 1.35; margin-bottom: 20px; }
+.bl-meta img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e9ecef; background: #fff; object-fit: contain; }
+.bl-meta strong { color: #333; }
+.bl-hero { margin: 0 0 26px; }
+.bl-hero img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.bl-areas { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #444; }
+@media (max-width: 600px) {
+  .bl-title { font-size: 28px; }
+  .bl-grid { grid-template-columns: 1fr; }
+}
