@@ -513,6 +513,7 @@
               value="Website Contact Form - Beeline Services" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_cc" value="adilet@beelineservices.org" />
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
             <div class="knob-form-grid">
               <div class="knob-form-field">
                 <label for="knob-name">Your name</label>
@@ -755,6 +756,7 @@
         document.querySelectorAll(".knob-contact-form").forEach((form) => {
           const submit = form.querySelector("button[type='submit']");
           if (!submit) return;
+          const sheetUrl = "https://script.google.com/macros/s/AKfycbzM9WO160Iv7TbuOWxFkPHVFl8RbpsO-JB2nnUdP6x7i5KouGZOuFdeNH3KC1z3ltsj/exec";
 
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
@@ -764,53 +766,54 @@
             const originalText = submit.textContent;
             submit.textContent = "Sending...";
 
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 20000);
+            const formData = new FormData(form);
             let ok = false;
 
+            // 1) Email to service@ via FormSubmit — as before (not awaited)
+            const emailData = new FormData(form);
+            emailData.delete("website");
+            fetch(
+              form.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/"),
+              { method: "POST", body: emailData, headers: { Accept: "application/json" } }
+            ).catch((e) => console.warn("FormSubmit error", e));
+
+            // 2) Lead to Google Sheet
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
             try {
-              const formData = new FormData(form);
-              const ajaxUrl = form.action.replace(
-                "https://formsubmit.co/",
-                "https://formsubmit.co/ajax/"
-              );
-              const response = await fetch(ajaxUrl, {
+              const sheetData = new URLSearchParams(new FormData(form));
+              sheetData.append("page_url", window.location.href);
+              const response = await fetch(sheetUrl, {
                 method: "POST",
-                body: formData,
-                headers: {
-                  Accept: "application/json",
-                },
+                body: sheetData,
                 signal: controller.signal,
               });
               let data = {};
               try {
                 data = await response.json();
               } catch (e) {}
-              ok =
-                response.ok &&
-                (data.success === true || data.success === "true");
-              if (!ok) console.warn("Form submit failed", response.status, data);
-
-              if (ok) {
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "form_submit_success",
-                  form_name: "get_in_touch",
-                  service_type: formData.get("service_type") || "",
-                });
-                await sendLeadToWebhook(formData);
-                form.reset();
-              }
+              ok = response.ok && data.success === true;
+              if (!ok) console.warn("Sheet submit failed", response.status, data);
             } catch (error) {
-              console.warn("Form submit error", error);
-              ok = false;
+              console.warn("Sheet submit error", error);
             } finally {
               clearTimeout(timer);
-              showFormMessage(form, ok);
-              submit.disabled = false;
-              submit.textContent = originalText;
-              form.dataset.submitting = "false";
             }
+
+            if (ok) {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: "form_submit_success",
+                form_name: "get_in_touch",
+                service_type: formData.get("service_type") || "",
+              });
+              await sendLeadToWebhook(formData);
+              form.reset();
+            }
+            showFormMessage(form, ok);
+            submit.disabled = false;
+            submit.textContent = originalText;
+            form.dataset.submitting = "false";
           });
         });
       });
