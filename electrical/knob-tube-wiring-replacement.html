@@ -612,6 +612,7 @@
               name="_subject"
               value="Website Contact Form - Beeline Services" />
             <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_cc" value="adilet@beelineservices.org" />
             <div class="knob-form-grid">
               <div class="knob-form-field">
                 <label for="knob-name">Your name</label>
@@ -912,12 +913,34 @@
           }
         };
 
+        const showFormMessage = (form, ok) => {
+          let box = form.parentNode.querySelector(".knob-form-result");
+          if (!box) {
+            box = document.createElement("div");
+            box.className = "knob-form-result";
+            box.setAttribute("role", "status");
+            box.setAttribute("aria-live", "polite");
+            form.parentNode.insertBefore(box, form.nextSibling);
+          }
+          if (ok) {
+            box.style.cssText =
+              "padding:32px 20px;text-align:center;font-family:'Open Sans',sans-serif;";
+            box.innerHTML =
+              '<div style="font-size:28px;font-weight:700;color:#1f5c3f;margin-bottom:10px;">Thank you!</div>' +
+              '<p style="font-size:17px;margin:0 0 8px;color:#333;">Your request has been sent. We\'ll contact you shortly.</p>' +
+              '<p style="font-size:15px;margin:0;color:#555;">Need help right now? Call <a href="tel:+14083945855" style="color:#1f5c3f;font-weight:700;">(408) 394-5855</a></p>';
+            form.style.display = "none";
+          } else {
+            box.style.cssText =
+              "margin-top:14px;padding:12px 16px;border-radius:10px;background:#fdecea;color:#8a1c1c;font-weight:600;font-family:'Open Sans',sans-serif;";
+            box.innerHTML =
+              'Sorry, your message could not be sent. Please call us at <a href="tel:+14083945855">(408) 394-5855</a>.';
+          }
+        };
+
         document.querySelectorAll(".knob-contact-form").forEach((form) => {
           const submit = form.querySelector("button[type='submit']");
-          const popup = form
-            .closest(".knob-contact")
-            ?.querySelector(".knob-form-popup");
-          if (!submit || !popup) return;
+          if (!submit) return;
 
           form.addEventListener("submit", async (event) => {
             event.preventDefault();
@@ -927,32 +950,49 @@
             const originalText = submit.textContent;
             submit.textContent = "Sending...";
 
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
+            let ok = false;
+
             try {
               const formData = new FormData(form);
-              const response = await fetch(form.action, {
+              const ajaxUrl = form.action.replace(
+                "https://formsubmit.co/",
+                "https://formsubmit.co/ajax/"
+              );
+              const response = await fetch(ajaxUrl, {
                 method: "POST",
                 body: formData,
                 headers: {
                   Accept: "application/json",
                 },
+                signal: controller.signal,
               });
+              let data = {};
+              try {
+                data = await response.json();
+              } catch (e) {}
+              ok =
+                response.ok &&
+                (data.success === true || data.success === "true");
+              if (!ok) console.warn("Form submit failed", response.status, data);
 
-              if (response.ok) {
+              if (ok) {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                  event: "form_submit_success",
+                  form_name: "get_in_touch",
+                  service_type: formData.get("service_type") || "",
+                });
                 await sendLeadToWebhook(formData);
-                popup.textContent = "Message sent successfully.";
-                popup.style.display = "block";
                 form.reset();
-                setTimeout(() => {
-                  popup.style.display = "none";
-                }, 4000);
-              } else {
-                popup.textContent = "Sorry, something went wrong.";
-                popup.style.display = "block";
               }
             } catch (error) {
-              popup.textContent = "Sorry, something went wrong.";
-              popup.style.display = "block";
+              console.warn("Form submit error", error);
+              ok = false;
             } finally {
+              clearTimeout(timer);
+              showFormMessage(form, ok);
               submit.disabled = false;
               submit.textContent = originalText;
               form.dataset.submitting = "false";
