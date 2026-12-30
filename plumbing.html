@@ -605,80 +605,12 @@
         <h2>Get In Touch</h2>
         <p>Need plumbing help in San Jose and surrounding areas? Get in touch today.</p>
         <div class="knob-contact-card">
-          <form class="knob-contact-form" 
-            action="https://formsubmit.co/service@beelineservices.org"
-            method="POST"
-            enctype="multipart/form-data">
-            <input
-              type="hidden"
-              name="_subject"
-              value="Website Contact Form - Beeline Services" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_cc" value="adilet@beelineservices.org" />
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
-            <div class="knob-form-grid">
-              <div class="knob-form-field">
-                <label for="knob-name">Your name</label>
-                <input
-                  id="knob-name"
-                  name="name"
-                  type="text"
-                  placeholder="Alec"
-                  required />
-              </div>
-              <div class="knob-form-field">
-                <label for="knob-phone">Cell phone</label>
-                <input
-                  id="knob-phone"
-                  name="phone"
-                  type="tel"
-                  placeholder="+1 (408) 000-0000"
-                  required />
-              </div>
-              <div class="knob-form-field">
-                <label for="knob-email">Email address</label>
-                <input
-                  id="knob-email"
-                  name="email"
-                  type="email"
-                  placeholder="email@address.com"
-                  required />
-              </div>
-              <div class="knob-form-field">
-                <label for="knob-service-type">Service type</label>
-                <select id="knob-service-type" name="service_type" required>
-                  <option value="">Select service</option>
-                  <option value="Plumbing">Plumbing</option>
-                  <option value="Electrical">Electrical</option>
-                  <option value="HVAC">HVAC</option>
-                  <option value="Emergency">Emergency</option>
-                  <option value="Remodel / Construction">Remodel / Construction</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div class="knob-form-field">
-                <label for="knob-venue">Address / ZIP</label>
-                <input
-                  id="knob-venue"
-                  name="address_zip"
-                  type="text"
-                  placeholder="5 Pine St or 94086" />
-              </div>
-              <div class="knob-form-field knob-form-full">
-                <label for="knob-message">Message</label>
-                <textarea
-                  id="knob-message"
-                  name="message"
-                  rows="4"
-                  placeholder="Tell us about your needs or ask a question..."></textarea>
-              </div>
-            </div>
-            <button type="submit">Get A Free Estimate</button>
-            <p class="knob-form-disclaimer">
-              *By clicking this you are giving Beeline Services the
-              authorization to contact you via SMS or phone call.
-            </p>
-          </form>
+          <div class="knob-cta-box" style="flex:1 1 320px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:14px; padding:8px 4px;">
+            <h3 style="margin:0; color:#005243; font-size:26px;">Get A Free Estimate</h3>
+            <p style="margin:0; color:#333; font-size:17px; line-height:1.5;">Book online in about a minute and pick a time that works for you. Prefer to talk? Call us directly.</p>
+            <button type="button" class="hcp-button knob-cta-book" onClick="HCPWidget.openModal()" style="background:#ffc30b; color:#222; border:0; border-radius:999px; padding:14px 28px; font-size:18px; font-weight:700; font-family:inherit; cursor:pointer;">Book Online</button>
+            <a href="tel:+14083945855" class="knob-cta-call" style="display:inline-block; background:#005243; color:#fff; border-radius:999px; padding:13px 26px; font-size:18px; font-weight:700; text-decoration:none;">Call (408) 394-5855</a>
+          </div>
           <div class="knob-contact-info">
             <p>Beeline Services</p>
             <p>607 Timberpine Ave, Sunnyvale, CA 94086</p>
