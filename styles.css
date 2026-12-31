@@ -2474,3 +2474,165 @@ footer {
     font-size: 14px;
   }
 }
+
+/* Sticky Book button (mobile only; desktop uses the header button) */
+.sticky-book-btn {
+  display: none;
+}
+
+/* ===== Compact mobile header: one row = logo | phone | menu ===== */
+@media (max-width: 768px) {
+  /* City bar: smaller, tighter */
+  .service-area-bar-inner {
+    padding: 6px 12px;
+    gap: 6px 10px;
+  }
+
+  .service-area-bar-text {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .area-dropdown-btn {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  /* Header row */
+  header {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    height: 68px;
+    padding: 8px 76px 8px 16px; /* right side reserved for the menu button */
+    text-align: left;
+  }
+
+  header .social-media,
+  header .header-financing-link,
+  header .hcp-button {
+    display: none !important;
+  }
+
+  header .logo {
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  header .logo a {
+    display: block;
+  }
+
+  header .logo img,
+  .logo img {
+    height: 52px;
+    max-height: 52px;
+    width: auto;
+    display: block;
+    margin: 0;
+  }
+
+  header .contact-info {
+    order: 2;
+    margin: 0 0 0 auto;
+    text-align: right;
+  }
+
+  header .contact-info h3 {
+    margin: 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  header .contact-info h3 a {
+    display: inline-block;
+    padding: 10px 0; /* bigger tap target */
+  }
+
+  header .contact-info > div {
+    margin-top: 0 !important;
+  }
+
+  /* Pull the menu button up into the header row */
+  nav.site-nav {
+    position: relative;
+    z-index: 60;
+    margin-top: -68px;
+    padding: 10px 16px 0;
+    gap: 0;
+    align-items: flex-end;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  nav.site-nav .nav-toggle-wrap,
+  nav.site-nav .nav-links {
+    pointer-events: auto;
+  }
+
+  nav.site-nav .nav-toggle-wrap {
+    height: 48px;
+  }
+
+  nav.site-nav .nav-links {
+    align-self: stretch;
+    margin-top: 10px;
+    padding: 8px 0 12px;
+    background: #ffffff;
+    border-top: 1px solid #e9ecef;
+  }
+
+  nav.site-nav:not(.open) {
+    padding-bottom: 10px;
+  }
+
+  /* Bottom bar: Call | Book */
+  .sticky-financing-btn {
+    display: none !important;
+  }
+
+  .sticky-call-btn,
+  .sticky-book-btn {
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(50% - 15px);
+    min-height: 48px;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 999px;
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+
+  .sticky-call-btn {
+    left: 10px;
+    right: auto;
+  }
+
+  .sticky-book-btn {
+    right: 10px;
+    background: #ffc30b;
+    color: #333;
+  }
+
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Very narrow phones: keep everything on one row */
+@media (max-width: 380px) {
+  header .contact-info h3 {
+    font-size: 14px;
+  }
+}
